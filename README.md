@@ -18,6 +18,53 @@
 
 ---
 
+<!-- ARCH-OVERVIEW:START -->
+## 🏗️ Architecture at a Glance
+
+A React single-page app for planning and booking trips across India.
+
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    U["Traveller"] --> APP["React 19 SPA<br/>React Router 7"]
+    APP --> AUTH["Login / Signup"]
+    APP --> DEST["Destinations<br/>destination cards"]
+    DEST --> BOOK["Booking form<br/>packages · travellers · dates"]
+    BOOK --> PAY["Payment (demo)"]
+    PAY --> CONF["Confirmation + confirmed booking"]
+    CONF --> CAN["Cancellation"]
+    APP --> IT["Itinerary planner"]
+    CTX[("TravelContext<br/>React Context state")] --- AUTH & BOOK & CONF & IT
+```
+
+### Basic workflow
+
+1. The traveller signs up or logs in.
+2. They explore featured destinations and open one to see details.
+3. In the **booking form** they choose a package, travellers and dates; the total price is calculated live.
+4. A demo **payment** step leads to a booking **confirmation**, which can later be cancelled.
+5. The **itinerary** page shows the planned trip day by day. Shared state lives in a React Context.
+
+### Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, React Router 7, CSS |
+| State | React Context (`TravelContext`) |
+| Testing | React Testing Library, Jest |
+| Build | Create React App (`react-scripts`), web-vitals |
+
+### Algorithms
+
+| Technique | Purpose |
+|---|---|
+| **Price calculation** | Package price × travellers, with add-ons, for the booking total |
+| **Form validation** | Checks traveller, date and payment fields before confirming |
+
+No machine-learning model is used.
+<!-- ARCH-OVERVIEW:END -->
+
 ## 📸 Preview
 
 ```
